@@ -1,0 +1,189 @@
+/* Login and Signup Forms */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; /* Centered in the view */
+    background-color: #f8f8f8;
+}
+
+#loginForm,
+#signupForm {
+    width: 100%;
+    max-width: 400px; /* A fixed width for the form container */
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px ;
+    border: 2px solid black;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); /* Consistent with menu items */
+    font-family: 'Inter', sans-serif;
+    color: #333;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Increased spacing */
+}
+
+form h2 {
+    text-align: center;
+    color: #e67e22; /* Orange for the heading */
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+form input {
+    padding: 12px;
+    border-radius: 8px; /* Consistent with other buttons */
+    border: 1px solid #ddd;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #e67e22; /* Orange focus color */
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2); /* Subtle glow effect */
+}
+
+.submit-btn,
+.auth-btn { /* Style for both login/signup buttons */
+    background: #e67e22;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.submit-btn:hover,
+.auth-btn:hover {
+    background: #d35400; /* Darker orange on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Link to switch between forms */
+.toggle-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.toggle-link a {
+    color: #e67e22; /* Same orange as the brand color */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.toggle-link a:hover {
+    color: #d35400;
+}
+
+/* Logout button in header */
+.logout-btn {
+    cursor: pointer;
+    background-color: #e74c3c; /* Red for a clear "danger" action */
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logout-btn:hover {
+    background-color: #c0392b; /* Darker red on hover */
+    transform: translateY(-2px);
+}
+
+/* Popup overlay */
+.popup {
+    display: none; /* Hide by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Semi-transparent black overlay */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.popup-content {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Stronger shadow for the popup */
+    animation: fadeIn 0.3s ease-out; /* Add a smooth animation */
+}
+
+.popup-content h2 {
+    color: #e67e22;
+    margin-bottom: 15px;
+}
+
+.popup-content p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.popup-content button {
+    background: #e67e22;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.popup-content button:hover {
+    background: #d35400;
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive Adjustments for Forms */
+@media (max-width: 600px) {
+    #loginForm,
+    #signupForm {
+        padding: 20px;
+        margin: 20px auto;
+    }
+    
+    .logout-btn {
+        margin-left: auto;
+        margin-right: 20px;
+    }
+}
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    background-image: url('WhatsApp Image 2025-07-28 at 14.48.06_d403ab56.jpg');
+    background-size: cover;
+}

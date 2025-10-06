@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bill Summary</title>
+  <style>
+    
+  /* General Body and Typography */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+  body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background-color: #f8f8f8;
+    color: #333;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Bill Summary Container */
+  .container {
+    max-width: 650px;
+    width: 90%;
+    margin: 2rem auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #e67e22; /* Vibrant orange for headings */
+    margin-bottom: 20px;
+  }
+
+  #bill {
+    text-align: left;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #fcfcfc;
+    border-radius: 8px;
+    border: 1px solid #eee;
+  }
+
+  #bill ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  #bill li {
+    padding: 12px 0;
+    border-bottom: 1px dashed #ddd;
+    font-size: 1.1em;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  #bill li:last-child {
+    border-bottom: none;
+  }
+
+  #bill p {
+    font-size: 1.1em;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+
+  #bill p strong {
+    font-size: 1.2em;
+    color: #e67e22;
+  }
+
+  .payment {
+    margin-top: 30px;
+    text-align: left;
+  }
+
+  .payment h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #34495e; /* Consistent with the cart section */
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .payment ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .payment li {
+    padding: 15px 20px;
+    background-color: #34495e;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .payment li:hover {
+    background-color: #2c3e50;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  #qr-code, #address-form {
+    display: none;
+    margin-top: 30px;
+    padding: 30px;
+    background-color: #fcfcfc;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  #qr-code h4 {
+    color: #e67e22;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  #qr-code img {
+    max-width: 250px;
+    width: 100%;
+    border: 5px solid #e67e22;
+    padding: 10px;
+    border-radius: 15px;
+    background-color: #fff;
+    transition: transform 0.3s ease;
+  }
+
+  #qr-code img:hover {
+    transform: scale(1.05);
+  }
+
+  #qr-code button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #2ecc71; /* Green color for success/done button */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  #qr-code button:hover {
+    background-color: #27ae60;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  #address-form h4 {
+    color: #3498db; /* Blue for the delivery action */
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  #address-form input {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  #address-form input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+  }
+
+  #address-form button {
+    width: 100%;
+    padding: 15px;
+    background-color: #3498db; /* Blue for the submit button */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-top: 15px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  #address-form button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 20px;
+    }
+    h2 {
+      font-size: 2rem;
+    }
+    .payment h3 {
+      font-size: 1.5rem;
+    }
+    #qr-code, #address-form {
+      padding: 20px;
+    }
+  }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Your Order Bill</h2>
+    <div id="bill"></div>
+
+    <div class="payment">
+      <h3>Payment Options</h3>
+      <ul>
+        <li onclick="showQR('phonepe')">PhonePe</li>
+        <li onclick="showQR('gpay')">GooglePay</li>
+        <li onclick="showAddressForm()">Cash on Delivery</li>
+      </ul>
+    </div>
+
+    <!-- QR Code Section -->
+    <div id="qr-code">
+      <h4>Scan to Pay</h4>
+      <img id="qr-image" src="" alt="QR Code">
+      <br>
+      <button onclick="afterPayment()">Done Payment</button>
+    </div>
+
+    <!-- Address Form -->
+    <div id="address-form">
+      <h4>Enter Delivery Address</h4>
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="text" id="mobile" placeholder="Mobile Number" required />
+      <input type="text" id="street" placeholder="Street" required />
+      <input type="text" id="area" placeholder="Area" required />
+      <input type="text" id="pincode" placeholder="Pincode" required />
+      <button onclick="submitAddress()">Submit</button>
+    </div>
+  </div>
+
+  <script>
+    const billDiv = document.getElementById("bill");
+
+    const bill = JSON.parse(localStorage.getItem("bill"));
+
+    if (bill) {
+      let html = "<ul>";
+      bill.items.forEach(item => {
+        html += `<li>${item.name} x${item.quantity} = ₹${item.price * item.quantity}</li>`;
+      });
+      html += "</ul>";
+      html += `<p>Subtotal: ₹${bill.subtotal}</p>`;
+      html += `<p>Tax (5%): ₹${bill.tax}</p>`;
+      html += `<p><strong>Total: ₹${bill.total}</strong></p>`;
+      html += `<p>Thank you for your order!</p>`;
+      billDiv.innerHTML = html;
+    } else {
+      billDiv.innerHTML = "<p>No bill found.</p>";
+    }
+
+    function showQR(method) {
+      const qrImage = document.getElementById('qr-image');
+      const qrCodeDiv = document.getElementById('qr-code');
+      document.getElementById('address-form').style.display = 'none';
+
+      const qrCodes = {
+        phonepe: 'WhatsApp Image 2025-08-30 at 16.03.04_519f6c7c.jpg', // Replace with actual path or Base64
+        gpay: 'WhatsApp Image 2025-08-30 at 16.13.24_314b9389.jpg'        // Replace with actual path or Base64
+      };
+
+      qrImage.src = qrCodes[method];
+      qrCodeDiv.style.display = 'block';
+    }
+
+    function afterPayment() {
+      document.getElementById('qr-code').style.display = 'none';
+      document.getElementById('address-form').style.display = 'block';
+    }
+
+    function showAddressForm() {
+      document.getElementById('qr-code').style.display = 'none';
+      document.getElementById('address-form').style.display = 'block';
+    }
+
+ 
+
+
+    // ... (rest of the script)
+
+    function submitAddress() {
+        const name = document.getElementById('name').value.trim();
+        const mobile = document.getElementById('mobile').value.trim();
+        const street = document.getElementById('street').value.trim();
+        const area = document.getElementById('area').value.trim();
+        const pincode = document.getElementById('pincode').value.trim();
+
+        if (!name || !mobile || !street || !area || !pincode) {
+            alert("Please fill all the fields.");
+            return;
+        }
+
+        const indorePincodes = [
+            "452001", "452002", "452003", "452005", "452006", "452007", "452008",
+            "452009", "452010", "452011", "452012", "452013", "452014", "452015",
+            "452016", "452017", "452018", "452020"
+        ];
+
+        if (!indorePincodes.includes(pincode)) {
+            alert("❌ Sorry! We do not deliver outside Indore.");
+            return;
+        }
+
+        const bill = JSON.parse(localStorage.getItem("bill"));
+        if (!bill) {
+            alert("❌ Error: No bill data found. Please place a new order.");
+            return;
+        }
+
+        const billData = {
+            name,
+            mobile,
+            address: { street, area, pincode },
+            items: bill.items,
+            subtotal: bill.subtotal,
+            tax: bill.tax,
+            total: bill.total
+        };
+
+        fetch('/bill-details', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(billData)
+        })
+        .then(res => {
+            // Check for a successful HTTP status code
+            if (res.ok) {
+                return res.json();
+            } else {
+                // If response is not ok, throw an error with the status
+                throw new Error(`Server responded with status: ${res.status}`);
+            }
+        })
+        .then(data => {
+            alert("✅ Order Confirmed! Thank you for shopping with us.");
+            // Clear the form and hide it after successful submission
+            document.getElementById("address-form").reset();
+            document.getElementById("address-form").style.display = "none";
+        })
+        .catch(err => {
+            // This will catch any network errors or errors thrown in the .then block
+            console.error("Fetch error:", err);
+            alert("Error saving bill: " + err.message);
+        });
+    }
+</script>
+</body>
